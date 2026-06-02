@@ -15,7 +15,7 @@ const orderSchema = new Schema({
                type:Number,
                required:true,
             },
-            price:Number,
+            price:Number
         }
     ],
     totalPrice:{
@@ -23,17 +23,24 @@ const orderSchema = new Schema({
         required:true,
 
     },
-    
+
     isPaid:{
         type:Boolean,
         default:false,
     },
-    status:{
+    orderStatus: {
         type:String,
-        default:"pending",
+        enum:[
+          "Pending",
+          "Processing",
+          "Shipped",
+          "Delivered",
+          "Cancelled"
+        ],
+        default: "Pending"
     }
 
 },{timestamps:true});
 
-const Order = mongoose.model("Order",orderSchema);
-export default Order;
+export const Order = mongoose.model("Order",orderSchema);
+

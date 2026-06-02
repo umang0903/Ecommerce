@@ -26,6 +26,7 @@ const userSchema=new Schema({
         enum:["user","admin"],
         default:"user",
     },
+    phone:String,
     refreshTokenHash:{
         type:String,
         default:null
@@ -46,5 +47,4 @@ userSchema.pre("save",async function (){
 userSchema.methods.isPasswordCorrect=async function (password){
     return await bcrypt.compare(password,this.password);
 }
-const User=mongoose.model("User",userSchema);
-export default User;
+export const User=mongoose.model("User",userSchema);

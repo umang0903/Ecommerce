@@ -15,6 +15,10 @@ const productSchema=new Schema({
     image:{
         type:String,
     },
+    description:{
+        type:String,
+        required:true,
+    },
     price:{
         type:Number,
         required:true,
@@ -26,11 +30,6 @@ const productSchema=new Schema({
     review:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"Review",
-    },
-    
-    description:{
-        type:String,
-        required:true,
     }
 },{timestamps:true});
 

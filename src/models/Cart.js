@@ -5,11 +5,7 @@ const cartSchema = new Schema({
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
     },
-    noOfItems:{
-        type:String,
-        required:true,
-    },
-    Items:[
+    items:[
         {
             product:{
                 type:mongoose.Schema.Types.ObjectId,
@@ -24,5 +20,4 @@ const cartSchema = new Schema({
     ]
 },{timestamps:true});
 
-const Cart=mongoose.model("Cart",cartSchema);
-export default Cart;
+export const Cart=mongoose.model("Cart",cartSchema);

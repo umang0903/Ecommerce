@@ -1,14 +1,21 @@
-import mongoose, { mongo } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 const paymentSchema =new Schema({
     order:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"Order",
+        required:true
+    },
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true
     },
     amount:Number,
     status:{
         type:String,
-        default:"Success",
+        enum:["Success","Pending","Failed"],
+        default:"Pending",
     }
 },{timestamps:true});
-export default mongoose.model("Payment",paymentSchema);
+export const Payment= mongoose.model("Payment",paymentSchema);

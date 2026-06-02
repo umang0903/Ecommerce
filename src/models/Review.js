@@ -1,4 +1,4 @@
-import mongoose, { mongo, Schema } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 const reviewSchema = new Schema({
     user:{
@@ -9,12 +9,14 @@ const reviewSchema = new Schema({
         type:mongoose.Schema.Types.ObjectId,
         ref:"Product",
     },
-    rating:Number,
+    rating:{
+        type:Number
+    },
     comment:{
         type:String,
     },
 
 },{timestamps:true});
 
-const Review=mongoose.model("Review",reviewSchema);
-export default Review;
+export const Review=mongoose.model("Review",reviewSchema);
+
