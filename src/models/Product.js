@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import Category from "./Category.js";
-import Review from "./Review.js";
+import {Category} from "./Category.js";
+import {Review} from "./Review.js";
 
 const productSchema=new Schema({
     name:{
@@ -16,8 +16,7 @@ const productSchema=new Schema({
         type:String,
     },
     description:{
-        type:String,
-        required:true,
+        type:String
     },
     price:{
         type:Number,
@@ -26,12 +25,7 @@ const productSchema=new Schema({
     stock:{
         type:Number,
         default:0,
-    },
-    review:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Review",
     }
 },{timestamps:true});
 
-const Product=mongoose.model("Product",productSchema);
-export default Product;
+export const Product=mongoose.model("Product",productSchema);

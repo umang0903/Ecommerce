@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.post("/signup",signUp);
 router.post("/login",login);
-router.post("/logout",logout);
+router.post("/logout",authenticate,logout);
 router.get("/profile",authenticate,getUserProfile);
 
 export default router;

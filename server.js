@@ -1,12 +1,29 @@
 import dotenv from "dotenv"
-import app from "./app.js"
+// import app from "./app.js"
 import connectDB from "./src/db/db.js"
+import  express from "express"
+import authRoutes from "./src/routes/authRoutes.js"
+import categoryRoutes from "./src/routes/categoryRoutes.js"
+import productRoutes from "./src/routes/productRoutes.js";
+import errorHandler from "./src/middlewares/errorHandler.js";
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 connectDB();
 
-const PORT = process.env.PORT || 5000;
+const app=express();
+const PORT = process.env.PORT || 3000;
+app.use(express.json());
+app.use(cookieParser());
 
+app.use("/api/auth",authRoutes);
+app.use("/api/category",categoryRoutes);
+app.use("/api/product",productRoutes);
+app.use(errorHandler);
+
+app.get("/",(req,res)=>{
+    res.send("E commerce is running...");
+})
 app.listen(PORT,()=>{
     console.log(`Server is running on http://localhost:${PORT}`);
 });

@@ -1,13 +1,13 @@
 import ApiError from "../utils/apiError.js";
 import asyncHandler from "./asyncHandler.js"
 import jwt from "jsonwebtoken"
-import User from "../models/User.js";
+import {User} from "../models/User.js";
 
 const authenticate=asyncHandler(async(req,res,next)=>{
     let token;
     try {
 
-        console.log("VERIFY SECRET:", process.env.ACCESS_TOKEN_SECRET);
+        // console.log("VERIFY SECRET:", process.env.ACCESS_TOKEN_SECRET);
 
 
         // token = req.cookies?.accessToken || req.header("Authorization")?.replace("Bearer ","").trim();
@@ -28,10 +28,10 @@ const authenticate=asyncHandler(async(req,res,next)=>{
             throw new ApiError(401,"Invaaaaaaalid access token ");
         }
         req.user=user;
-        console.log("TOKEN:", token);
-        console.log("USER FOUND:", user?._id);
+        // console.log("TOKEN:", token);
+        // console.log("USER FOUND:", user?._id);
         next();
-        console.log("NEXT CALLED ");
+        // console.log("NEXT CALLED ");
     } catch (error) {
         // throw new ApiError(401,error?.message || "Invaaaaaalid access token");
         // if (error.name === "TokenExpiredError") {
@@ -45,6 +45,6 @@ const authenticate=asyncHandler(async(req,res,next)=>{
 
         throw new ApiError(401, "Invalid access token");
     }
-    console.log("AUTH MIDDLEWARE END");
+    // console.log("AUTH MIDDLEWARE END");
 })
 export default authenticate;
