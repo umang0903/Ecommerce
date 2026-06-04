@@ -28,7 +28,7 @@ const orderSchema = new Schema({
         type:Boolean,
         default:false,
     },
-    orderStatus: {
+    status: {
         type:String,
         enum:[
           "Pending",
